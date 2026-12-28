@@ -1,0 +1,32 @@
+name: Quick Question
+description: Asks new contributors one question about their own pull request before you have to read it. No AI, no API key.
+author: Shilpa Rani, Tech With Hanish
+branding: { icon: help-circle, color: orange }
+inputs:
+  token:
+    description: Token used to comment and label.
+    default: ${{ github.token }}
+  ask:
+    description: "Who is asked: new (nothing merged here yet), outside (anyone not on the team) or everyone."
+    default: new
+  close-after-days:
+    description: Close after this many days with no answer. An answer opens it again. 0 never closes.
+    default: "14"
+  min-words:
+    description: The fewest words that count as an answer.
+    default: "5"
+  max-age-hours:
+    description: Only ask on pull requests newer than this, so installing it does not comment on old ones.
+    default: "48"
+  waiting-label:
+    description: Label while there is no answer.
+    default: waiting for an answer
+  answered-label:
+    description: Label once it is answered.
+    default: question answered
+  dry-run:
+    description: "true to only say in the log what it would do."
+    default: "false"
+runs:
+  using: node24
+  main: src/action.js
