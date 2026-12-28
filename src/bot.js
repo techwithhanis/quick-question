@@ -17,13 +17,14 @@ export const DEFAULTS = {
 const TEAM = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const DAY = 86_400_000;
 
-/** Words the person wrote themselves: quoted lines, code and links don't count. */
+/** Words the person wrote themselves: quotes, code, links and an app's signature don't count. */
 export function wordCount(body = "") {
   const own = body
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/(`{3,}|~{3,})[\s\S]*?(\1|$)/g, " ")
     .replace(/`[^`\n]*`/g, " code ")
     .replace(/^\s*>.*$/gm, " ")
+    .replace(/^[^\p{L}\n]*(?:generated|created|written|made|sent|posted|co-authored)[ -](?:by|with|from|via|using)\b.*$/gimu, " ")
     .replace(/https?:\/\/\S+/g, " ");
   return [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(own)].filter((part) => part.isWordLike).length;
 }
