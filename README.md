@@ -15,8 +15,6 @@ Someone who made the change answers in a sentence. Someone who pasted it from a 
 - **Never runs their code.** It doesn't check it out, and it doesn't use `pull_request_target`, which GitHub [blocks by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2) in public repositories since December 2026.
 - **Small.** No dependencies.
 
-[Try it on any public pull request](https://techwithhanis.github.io/quick-question/), on your phone too.
-
 ## Install
 
 Save this as `.github/workflows/quick-question.yml`:
@@ -35,8 +33,10 @@ jobs:
   ask:
     runs-on: ubuntu-latest
     steps:
-      - uses: techwithhanis/quick-question@v0.1.0
+      - uses: techwithhanis/quick-question@main
 ```
+
+`@main` follows the newest version. To stay on one you have read, put a commit hash there instead.
 
 Then read only what is ready:
 
