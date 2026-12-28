@@ -1,0 +1,11 @@
+name: It asked a silly question
+description: The most useful thing you can report.
+labels: [question quality]
+body:
+  - type: input
+    id: link
+    attributes: { label: Link to the pull request, placeholder: "https://github.com/owner/repo/pull/123" }
+    validations: { required: true }
+  - type: textarea
+    id: better
+    attributes: { label: What should it have asked? }

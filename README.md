@@ -1,8 +1,12 @@
-# Quick Question
+# Quick Question: a GitHub Action for AI slop pull requests
 
-**Did you read your own pull request?** A GitHub Action that asks new contributors one question about their own change, before you have to read it.
+[![test](https://github.com/techwithhanis/quick-question/actions/workflows/test.yml/badge.svg)](https://github.com/techwithhanis/quick-question/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![The question it asks about a sample pull request: this test no longer runs, what happens when it does?](docs/preview.png)
+**Did you read your own pull request?** Quick Question asks new contributors one question about their own change, before a maintainer has to review it. No AI, no API key.
+
+<img src="docs/question.png" width="616" alt="A bot comment on a pull request. It shows that closeAfterDays changed from 14 to 21 and asks: Why 21? It was 14 before.">
+
+[See the real pull request](https://github.com/techwithhanis/quick-question/pull/2) · [Install](#install) · [What it asks](#what-it-asks) · [Questions people ask](#faq)
 
 It takes seconds to generate a pull request and far longer to review one. Quick Question evens that out a little. It finds the line in the diff most worth asking about and asks the author, once:
 
@@ -14,8 +18,6 @@ Someone who made the change answers in a sentence. Someone who pasted it from a 
 - **No accusations.** It doesn't guess who used AI. Everybody new gets the same polite question.
 - **Never runs their code.** It doesn't check it out, and it doesn't use `pull_request_target`, which GitHub [blocks by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2) in public repositories since December 2026.
 - **Small.** No dependencies.
-
-[See it ask and get an answer on a real pull request](https://github.com/techwithhanis/quick-question/pull/2).
 
 ## Install
 
@@ -97,6 +99,16 @@ npx github:techwithhanis/quick-question
 npx github:techwithhanis/quick-question owner/repo#123
 ```
 
+## How it compares
+
+| | What it does | Needs an AI key |
+| --- | --- | --- |
+| **Quick Question** | Asks the author one question about their own diff, then waits | No |
+| [anti-slop](https://github.com/peakoss/anti-slop) | Scores a pull request against a set of rules and can close it | No |
+| [pr-quiz](https://github.com/dkamm/pr-quiz) | Makes a quiz about the pull request that must be passed before merging | Yes |
+
+They work together. Rules catch the obvious ones, and a question catches the ones that look fine but nobody has read.
+
 ## What it can't do
 
 - **It can't tell a good answer from a bad one.** You can. It only makes sure there is one.
@@ -105,8 +117,32 @@ npx github:techwithhanis/quick-question owner/repo#123
 - Members who keep their organization membership private look like outsiders to GitHub's API. Use `/skip` or the label.
 - GitHub pauses schedules in public repositories after 60 days without activity. In a private repository each run uses Actions minutes, so run it hourly there.
 
+## FAQ
+
+**How do I stop AI-generated pull requests on GitHub?**
+You can't detect them reliably, so this doesn't try. It asks whoever opened the pull request to explain one line of it. People who stand behind their change reply, however they wrote it.
+
+**Won't this put off good first-time contributors?**
+It asks once, politely, and accepts a sentence in any language. They also hear back within minutes instead of days. Try `dry-run` first if you are unsure.
+
+**Is it safe with pull requests from forks?**
+It runs from your default branch, reads the diff through GitHub's API and never checks out or runs the contributor's code. It needs no secrets of yours.
+
+**Does it work without `pull_request_target`?**
+Yes. It runs on a schedule and on comments, so there is no policy to change.
+
+**Can I use it in a private repository?**
+Yes. Change the schedule to once an hour to save Actions minutes.
+
+**Does my code go anywhere?**
+No. It runs on your own GitHub Actions runner and talks only to GitHub.
+
 ## Contributing
 
-`npm test` runs everything. New questions are welcome: add the rule in `src/ask.js`, a test, and a real diff it came from. Yes, you will be asked a question.
+New questions are the best contribution. See [CONTRIBUTING.md](CONTRIBUTING.md). Yes, you will be asked a question.
 
-Made by Shilpa Rani, founder of [Tech With Hanish](https://techwithhanish.com), built with Claude. MIT licensed.
+## Credits
+
+Made by **Shilpa Rani**, founder of [Tech With Hanish](https://techwithhanish.com), a software team that builds web, desktop, Android and iOS apps. Built with Claude. [MIT licensed](LICENSE).
+
+Also by us: [Bad Day](https://github.com/techwithhanis/bad-day), which shows your website on a cracked phone, in the sun, on one bar of signal.
