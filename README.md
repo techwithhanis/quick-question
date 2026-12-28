@@ -37,10 +37,8 @@ jobs:
   ask:
     runs-on: ubuntu-latest
     steps:
-      - uses: techwithhanis/quick-question@main
+      - uses: techwithhanis/quick-question@v0.1.0
 ```
-
-`@main` follows the newest version. To stay on one you have read, put a commit hash there instead.
 
 Then read only what is ready:
 
