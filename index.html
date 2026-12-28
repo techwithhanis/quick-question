@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Question: the one thing to ask about a pull request</title>
+<meta name="description" content="Paste a pull request and see the one question its author should be able to answer. A free GitHub Action for maintainers. No AI, no API key.">
+<meta property="og:title" content="Quick Question">
+<meta property="og:description" content="One question about your own pull request, before a maintainer has to read it.">
+<meta property="og:image" content="https://techwithhanis.github.io/quick-question/docs/preview.png">
+<style>
+:root{--ink:#1c1430;--paper:#fff;--sky:#d9d2f3;--soft:#6a6080;--hot:#d43a10;--line:#1c1430;--minus:#ffe3da;--plus:#dcf3df;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--ink:#f3efff;--paper:#241c38;--sky:#150f24;--soft:#b3a9cc;--hot:#ff8a66;--line:#5d5180;--minus:#4a231c;--plus:#1d3d2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main,footer{max-width:680px;margin:0 auto;padding:0 20px}
+h1{font:600 clamp(44px,13vw,92px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:44px 0 18px;text-wrap:balance}
+.lead{font-size:20px;max-width:32em;margin:0 0 28px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+label{width:100%;font-weight:600}
+input{flex:1 1 240px;min-width:0;font:16px var(--mono);padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+button{font:600 16px system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--sky)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#result{background:var(--paper);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:22px 20px;margin:30px 0 14px}
+.where{font:14px var(--mono);color:var(--soft);overflow-wrap:anywhere;margin:0 0 10px}
+.diff{font:14px/1.6 var(--mono);margin:0 0 18px;border-radius:8px;overflow:hidden}
+.diff div{padding:5px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.minus{background:var(--minus)}.plus{background:var(--plus)}
+.ask{font:600 clamp(26px,6.5vw,36px)/1.18 Georgia,serif;margin:0;text-wrap:balance}
+.ask code{font:.82em var(--mono);overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+h2{font:600 28px/1.15 Georgia,serif;margin:44px 0 10px}
+pre{font:13.5px/1.55 var(--mono);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+a{color:inherit;text-underline-offset:3px}
+footer{padding-top:28px;padding-bottom:52px;color:var(--soft)}
+footer a{display:inline-block;padding:10px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quick question.</h1>
+  <p class="lead">Did you read your own pull request? This finds the one line in it worth asking about. If the author can't answer, a maintainer shouldn't have to read it.</p>
+  <form id="form">
+    <label for="link">Link to any public pull request</label>
+    <input id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github.com/owner/repo/pull/123">
+    <button class="main">Ask me</button>
+  </form>
+  <section id="result" aria-live="polite"></section>
+  <div class="row"><button id="more" type="button">Another question</button><button id="copy" type="button">Copy it</button></div>
+
+  <h2>Put it on your repo</h2>
+  <p>New contributors get one question about their own change. Until they answer, the pull request carries a label, so you can leave it out of your list. No AI, no API key, and it never runs their code.</p>
+  <p>Save this as <code>.github/workflows/quick-question.yml</code>:</p>
+  <pre tabindex="0" id="yaml">name: Quick Question
+on:
+  schedule: [{ cron: "*/15 * * * *" }]
+  issue_comment: { types: [created] }
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency: quick-question
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: techwithhanis/quick-question@v0.1.0</pre>
+  <div class="row"><button id="copy-yaml" type="button">Copy the file</button></div>
+</main>
+<footer>
+  <a href="https://github.com/techwithhanis/quick-question">Code on GitHub</a><br>
+  Made by Shilpa Rani, <a href="https://techwithhanish.com">Tech With Hanish</a>. Free, MIT.
+</footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# This repository asks its own contributors too.
+name: Quick Question
+on:
+  schedule: [{ cron: "7 * * * *" }]
+  issue_comment: { types: [created] }
+  workflow_dispatch:
+    inputs:
+      ask: { description: "new, outside or everyone", default: new }
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency: quick-question
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The default branch, never the pull request's code.
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { ask: "${{ inputs.ask || 'new' }}" }
