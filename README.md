@@ -48,6 +48,14 @@ is:pr is:open -label:"waiting for an answer"
 
 Want to watch first? Add `with: { dry-run: true }` and it only writes to the log.
 
+Tell contributors what to expect with a badge:
+
+[![Asks a quick question](https://img.shields.io/badge/pull%20requests-quick%20question-d43a10)](https://github.com/techwithhanis/quick-question)
+
+```md
+[![Asks a quick question](https://img.shields.io/badge/pull%20requests-quick%20question-d43a10)](https://github.com/techwithhanis/quick-question)
+```
+
 ## What happens
 
 1. Somebody new opens a pull request. Within about 15 minutes they get one question, and the pull request gets the label `waiting for an answer`.

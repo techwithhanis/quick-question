@@ -10,6 +10,7 @@ const SAMPLE = [
 let found = [];
 let at = 0;
 let title = "";
+let shared = "";
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -30,11 +31,12 @@ function show() {
   box.append(diff, ask);
   $("more").hidden = found.length < 2;
   $("copy").hidden = false;
+  $("share").hidden = !shared;
 }
 
 function say(text) {
   $("result").replaceChildren(el("p", "ask", text));
-  $("more").hidden = $("copy").hidden = true;
+  $("more").hidden = $("copy").hidden = $("share").hidden = true;
 }
 
 function use(files, name) {
@@ -47,11 +49,11 @@ function use(files, name) {
   else say("Nothing in this one to ask about.");
 }
 
-$("form").addEventListener("submit", async (event) => {
-  event.preventDefault();
+async function look() {
   const link = $("link").value.trim().match(/([\w.-]+\/[\w.-]+?)(?:\/pull\/|#)(\d+)/);
   if (!link) return say("That isn't a pull request link. It should look like github.com/owner/repo/pull/123");
   say("Reading it…");
+  shared = `${location.origin}${location.pathname}?pr=${link[1]}/${link[2]}`;
   try {
     use(await github({ repo: link[1] }).files(link[2]), `${link[1]}#${link[2]}: `);
   } catch (error) {
@@ -59,6 +61,15 @@ $("form").addEventListener("submit", async (event) => {
     else if (error.status === 403 || error.status === 429) say("GitHub allows 60 looks an hour without signing in, and they are used up. Try again later.");
     else say("I couldn't reach GitHub. Check your connection and try again.");
   }
+}
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  look();
+});
+$("share").addEventListener("click", async () => {
+  const text = `Quick question: ${found[at].question.replaceAll("`", "")}`;
+  if (navigator.share) return navigator.share({ text, url: shared }).catch(() => {});
+  open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shared)}`, "_blank", "noopener");
 });
 $("more").addEventListener("click", () => {
   at = (at + 1) % found.length;
@@ -79,3 +90,9 @@ copy("copy", () => `Quick question about ${found[at].path}, line ${found[at].lin
 copy("copy-yaml", () => $("yaml").textContent + "\n");
 
 use(SAMPLE, "Example: ");
+// A shared link: ?pr=owner/repo/123
+const asked = new URLSearchParams(location.search).get("pr")?.match(/^([\w.-]+\/[\w.-]+)\/(\d+)$/);
+if (asked) {
+  $("link").value = `github.com/${asked[1]}/pull/${asked[2]}`;
+  look();
+}
