@@ -6,7 +6,7 @@
 
 <img src="docs/question.png" width="616" alt="A bot comment on a pull request. It shows that closeAfterDays changed from 14 to 21 and asks: Why 21? It was 14 before.">
 
-[Try it on any public pull request](https://techwithhanis.github.io/quick-question/) · [See the real pull request](https://github.com/techwithhanis/quick-question/pull/2) · [Install](#install) · [What it asks](#what-it-asks) · [Questions people ask](#faq)
+[Try it on any public pull request](https://techwithhanis.github.io/quick-question/) · [See it work in our own test](https://github.com/techwithhanis/quick-question/pull/2) · [Install](#install) · [What it asks](#what-it-asks) · [Questions people ask](#faq)
 
 It takes seconds to generate a pull request and far longer to review one. Quick Question evens that out a little. It finds the line in the diff most worth asking about and asks the author, once:
 
