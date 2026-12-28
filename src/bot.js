@@ -6,7 +6,7 @@ export const MARK = "<!-- quick-question";
 const CLOSED_MARK = "<!-- quick-question closed -->";
 export const DEFAULTS = {
   ask: "new",
-  closeAfterDays: 14,
+  closeAfterDays: 21,
   minWords: 5,
   maxAgeHours: 48,
   waitingLabel: "waiting for an answer",
