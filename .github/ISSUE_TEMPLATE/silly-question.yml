@@ -8,4 +8,4 @@ body:
     validations: { required: true }
   - type: textarea
     id: better
-    attributes: { label: What should it have asked? }
+    attributes: { label: "What should it have asked?" }
