@@ -3,13 +3,41 @@
   "version": "0.1.0",
   "description": "Asks new contributors one question about their own pull request before a maintainer has to read it. No AI, no API key.",
   "type": "module",
-  "exports": { ".": "./src/ask.js" },
-  "bin": { "quick-question": "bin/quick-question.js" },
-  "files": ["src", "bin"],
-  "scripts": { "test": "node --test test/*.test.js" },
-  "engines": { "node": ">=20" },
-  "keywords": ["github-action", "pull-request", "maintainers", "open-source", "ai-slop", "code-review", "triage", "contributors", "bot", "spam"],
+  "exports": {
+    ".": "./src/ask.js"
+  },
+  "bin": {
+    "quick-question": "bin/quick-question.js"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github-action",
+    "github-actions",
+    "pull-request",
+    "pull-requests",
+    "ai-slop",
+    "anti-slop",
+    "maintainers",
+    "open-source",
+    "code-review",
+    "triage",
+    "contributors",
+    "bot",
+    "spam",
+    "automation"
+  ],
   "author": "Shilpa Rani, Tech With Hanish (https://techwithhanish.com)",
   "repository": "github:techwithhanis/quick-question",
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/techwithhanis/quick-question#readme",
+  "bugs": "https://github.com/techwithhanis/quick-question/issues"
 }
