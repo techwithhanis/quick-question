@@ -149,6 +149,8 @@ New questions are the best contribution. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
+Need a bot, an automation or a tool built for your team? [Tell us your idea](https://techwithhanish.com/?utm_source=github&utm_medium=readme&utm_campaign=quick-question).
+
 Made by **Shilpa Rani**, founder of [Tech With Hanish](https://techwithhanish.com), a software team that builds web, desktop, Android and iOS apps. [MIT licensed](LICENSE).
 
-Also by us: [Bad Day](https://github.com/techwithhanis/bad-day), which shows your website on a cracked phone, in the sun, on one bar of signal.
+Also by us: [Bad Day](https://github.com/techwithhanis/bad-day), which shows your website on a cracked phone, in the sun, on one bar of signal, and [Enough News](https://github.com/techwithhanis/enough-news), a daily news digest that ends after ten stories.
